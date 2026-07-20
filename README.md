@@ -1,78 +1,174 @@
 # Mainstage
 
-An AI-powered preparation environment for DJs.
+> Every great set starts before the booth.
 
-## Sprint 2 — Mainstage Starts Thinking
+Mainstage is an AI-powered preparation environment for DJs who care about their craft. A DJ describes the performance, reviews a structured strategy grounded in their music library, considers a small number of relevant discoveries, and retains control over every decision.
 
-The project includes the Tauri v2 desktop shell, React application, typed routes, Zustand state, shadcn-style primitives, responsive layout, and dark/light design tokens.
+Mainstage is not DJ software, an autoplay engine, or a replacement for taste. Rekordbox remains the library; Mainstage helps the DJ prepare.
 
-Sprint 2 establishes Mainstage's first intelligence-shaped interaction: the DJ describes a performance naturally, Mainstage deterministically interprets it into an editable brief, and that brief drives a six-phase Performance Strategy.
+[Watch the 30-second demonstration](demo/Mainstage-Build-Week-Demo.mp4)
 
-Sprint 2B adds deterministic musical judgement: Mainstage audits the verified library, identifies a preparation gap, ranks all cached discovery releases, and explains why only three deserve attention. The narrow GPT-5.6 review can then challenge that judgement without changing it. Press **⌘⇧D** to inspect the evidence and verdict comparison.
+![Mainstage first-run opening scene](demo/frames/01-opening.jpg)
 
-It intentionally contains no database, real music connector, Rekordbox parsing, filesystem access, or real export functionality. Sprint 2A adds a small, dated snapshot of genuine Beatport releases behind a source-neutral discovery boundary.
+## Product journey
 
-## Launch the founder review
+1. Describe the room, crowd, musical direction, energy journey, and constraints in natural DJ language.
+2. Review and edit the structured Performance Brief.
+3. Shape a six-phase Performance Strategy across Arrival, Build, Momentum, Peak, Release, and Closing.
+4. Inspect why each track was selected and how it supports the journey.
+5. Review a deliberately small Discovery Radar drawn from a versioned Beatport snapshot.
+6. Compare reproducible Mainstage judgement with an optional GPT-5.6 second opinion.
+7. Keep the final decision with the DJ.
 
-No JavaScript or Rust development environment is required to review the packaged milestone.
+![Natural-language Performance Brief](demo/frames/04-brief.jpg)
 
-1. Open the project folder in Finder.
-2. Open `dist`.
-3. Double-click `Mainstage.app`.
+![Mainstage Performance Strategy](demo/frames/06-strategy.jpg)
 
-The current build is compiled for Apple Silicon Macs. It is locally ad-hoc signed and has been launch-verified on the build machine. On first launch, choose **Begin** from the opening scene. Mainstage remembers that choice for version 0.2 so returning DJs go directly to their workspace.
+## Features
 
-To restore the opening scene for a competition demonstration, press **⌘⇧D** and choose **Reset opening scene**.
+- Conversation-first Performance Brief with an editable structured interpretation.
+- Calm, phase-based Performance Strategy built around musical intent rather than a flat playlist.
+- Explainable recommendations with track roles, transition notes, BPM, key, provenance, and availability.
+- Deterministic musical judgement that audits the library and ranks every discovery candidate reproducibly.
+- DiscoverySource boundary with Beatport as the first source and a cached, dated snapshot for reliable demonstrations.
+- Optional GPT-5.6 review that can agree with or challenge rule-engine assumptions without changing the ranking.
+- Developer Panel (`⌘⇧D`) exposing the parsed brief, evidence packet, reasoning steps, score breakdowns, limitations, and verdict comparison.
+- First-run opening scene persisted by product version, with a competition-demo reset in the Developer Panel.
+- Dark and light themes and a responsive desktop-first interface.
+- Deterministic fallback whenever the AI service is unavailable.
 
-A 30-second visual walkthrough is available at `demo/Mainstage-Build-Week-Demo.mp4`. Rebuild it from the captured milestone frames with `scripts/create-demo-video.sh`.
+![Discovery Radar and explainable judgement](demo/frames/07-discovery.jpg)
 
-See [FOUNDER_REVIEW.md](./FOUNDER_REVIEW.md) for the product walkthrough and feedback prompts.
+![Developer Panel evidence and scoring](demo/frames/09-comparison.jpg)
 
-## Developer setup
+## Architecture
 
-Only contributors producing a new build need:
+Mainstage is a Tauri v2 desktop application with a React and TypeScript interface.
 
+```text
+Performance Brief
+       │
+       ├── Deterministic Performance Strategy
+       │
+       ├── Library audit + DiscoverySource snapshot
+       │              │
+       │              └── Reproducible ranking and explanations
+       │
+       └── Versioned evidence packet
+                      │
+                      └── Optional GPT-5.6 review
+                                  │
+                                  └── DJ decides
+```
+
+The principal boundaries are:
+
+- `src/domain` — source-neutral music, preparation, discovery, and judgement contracts.
+- `src/judgement` — deterministic scoring and explainable rule-engine decisions.
+- `src/discovery` — provider-neutral discovery interface and versioned snapshots.
+- `src/ai` — compact evidence-packet construction and the narrow AI-review contract.
+- `src/features` and `src/components` — product screens and reusable interface primitives.
+- `src/stores` — Zustand application, preparation, and developer-inspection state.
+- `src-tauri` — native desktop shell and secure server-side OpenAI request boundary.
+
+The React application never receives or bundles the OpenAI credential. GPT-5.6 cannot mutate the strategy, reorder releases, or add music. See [Architecture](ARCHITECTURE.md), [Discovery](DISCOVERY.md), and [Deterministic Judgement](JUDGEMENT.md) for the detailed decisions.
+
+## How Codex was used
+
+Project Mainstage was designed and built collaboratively with Codex during OpenAI Build Week 2026. Codex was used to:
+
+- turn product principles into the Product Design Revision 2 and AI Behaviour Specification;
+- establish the Tauri, React, TypeScript, routing, state, and design-token foundations;
+- implement and verify the first-run journey, Performance Brief, Performance Strategy, and review workflow;
+- research and preserve real discovery provenance behind a provider-neutral boundary;
+- build the deterministic judgement engine before introducing model judgement;
+- expose the complete reasoning trace through the Developer Panel;
+- package, sign, launch-test, and iterate on the native Apple Silicon application; and
+- capture the real application screens and assemble the Build Week walkthrough.
+
+The commit history intentionally preserves that progression from product foundations to deterministic judgement and finally to a narrowly scoped AI review.
+
+## How GPT-5.6 is used
+
+GPT-5.6 performs one bounded job: review Mainstage's deterministic judgement, challenge weak assumptions, and return a concise DJ-facing second opinion.
+
+It receives a compact, versioned evidence packet containing:
+
+- the Performance Brief;
+- the library audit and identified gap;
+- the top-ranked releases;
+- complete score breakdowns;
+- the deterministic verdict; and
+- known limitations.
+
+Its structured response separates the AI verdict, agreements, disagreements, evidence used, and assumptions challenged. The deterministic result remains visible and usable if GPT-5.6 is unavailable. No model is used to automate crates, control playback, or make the DJ's decision.
+
+## Installation
+
+### Prerequisites
+
+- Apple Silicon Mac for the current native build target
 - Node.js 20 or newer
 - pnpm 10 or newer
-- Rust installed through rustup
-- The platform prerequisites from the Tauri v2 setup guide
-- On macOS, Xcode Command Line Tools
+- Rust installed with rustup
+- Xcode Command Line Tools
+- Tauri v2 macOS prerequisites
+
+### Run locally
 
 ```sh
 pnpm install
 pnpm tauri dev
 ```
 
-`OPENAI_API_KEY` is optional. Without it, Mainstage continues with deterministic judgement and clearly reports that AI review is unavailable. The key is read only by the native application process and is never bundled into the React application.
+The deterministic product experience requires no environment variables.
 
-For a Finder-launched review session on macOS, make the key available to GUI applications before opening Mainstage:
+To enable the optional GPT-5.6 review:
 
 ```sh
-read -s MAINSTAGE_REVIEW_KEY
-launchctl setenv OPENAI_API_KEY "$MAINSTAGE_REVIEW_KEY"
-unset MAINSTAGE_REVIEW_KEY
+export OPENAI_API_KEY="your-key"
+pnpm tauri dev
 ```
 
-After the review, remove it from the GUI session with `launchctl unsetenv OPENAI_API_KEY`.
+Never commit a key or `.env` file. `OPENAI_API_KEY` is read only by the native process.
 
-## Produce the macOS review build
-
-Run:
+### Build the native application
 
 ```sh
 pnpm package:macos
 ```
 
-This compiles the application, creates the canonical Tauri bundle at `src-tauri/target/release/bundle/macos/Mainstage.app`, copies the reviewable application to `dist/Mainstage.app`, applies a local ad-hoc signature, and verifies the bundle.
+The review bundle is created locally at `dist/Mainstage.app`. Build products, dependency directories, local toolchains, environment files, and credentials are excluded from Git.
 
-The web-only production build remains available for engineering checks:
+Additional checks:
 
 ```sh
 pnpm build
+pnpm discovery:validate
 ```
 
-See `ARCHITECTURE.md` for folder boundaries and architectural decisions.
+## Demo
 
-See `DISCOVERY.md` for snapshot provenance, refresh, validation, and provider-extension guidance.
+- [Build Week demonstration video](demo/Mainstage-Build-Week-Demo.mp4)
+- [Founder review walkthrough](FOUNDER_REVIEW.md)
+- To restore the version 0.2 opening scene, press `⌘⇧D` and choose **Reset opening scene**.
 
-See `JUDGEMENT.md` for deterministic scoring, limitations, and the Developer Panel contract.
+The screenshots and video in this repository were captured from the working Mainstage application. They are not concept renders.
+
+## OpenAI Build Week 2026
+
+Mainstage's competition story is deliberately architectural:
+
+1. Codex helped design and build the product.
+2. Deterministic rules make its initial musical judgement inspectable and reproducible.
+3. GPT-5.6 reviews that judgement and is allowed to disagree with it.
+4. The interface shows both opinions and their evidence.
+5. The DJ remains in control.
+
+The result demonstrates why AI makes Mainstage more valuable than traditional library administration without turning the product into a generic playlist generator.
+
+## Current scope
+
+This is a Build Week demonstration, not a production release. Library import, Rekordbox export, and ownership/history states are currently simulated. Discovery uses a dated Beatport metadata snapshot. The application does not stream audio, purchase music, or modify a DJ library.
+
+The governing product documents are [Product Design Revision 2](PRODUCT_DESIGN_REVISION_2.md) and the [Mainstage AI Behaviour Specification v1](MAINSTAGE_AI_BEHAVIOUR_SPECIFICATION_V1.md).
