@@ -1,16 +1,31 @@
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { useEffect } from "react";
 import { Outlet } from "react-router";
 
+import { DeveloperPanel } from "@/components/developer/developer-panel";
 import { MainstageMark } from "@/components/layout/mainstage-mark";
 import { SideNavigation } from "@/components/layout/side-navigation";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/stores/app-store";
+import { useDeveloperStore } from "@/stores/developer-store";
 
 export function AppShell() {
   const collapsed = useAppStore((state) => state.navigationCollapsed);
   const toggleNavigation = useAppStore((state) => state.toggleNavigation);
+  const toggleDeveloperPanel = useDeveloperStore((state) => state.togglePanel);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "d") {
+        event.preventDefault();
+        toggleDeveloperPanel();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [toggleDeveloperPanel]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -48,6 +63,7 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+      <DeveloperPanel />
     </div>
   );
 }

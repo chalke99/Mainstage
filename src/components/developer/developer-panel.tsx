@@ -1,0 +1,58 @@
+import { Braces, Database, ListOrdered, X } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { mockLibrary } from "@/mocks/library";
+import { useDeveloperStore } from "@/stores/developer-store";
+import { usePreparationStore } from "@/stores/preparation-store";
+
+export function DeveloperPanel() {
+  const open = useDeveloperStore((state) => state.panelOpen);
+  const close = useDeveloperStore((state) => state.closePanel);
+  const judgement = useDeveloperStore((state) => state.judgement);
+  const brief = usePreparationStore((state) => state.brief);
+  if (!open) return null;
+
+  return (
+    <aside className="fixed inset-y-0 right-0 z-50 w-full max-w-xl overflow-y-auto border-l border-border bg-background shadow-2xl" aria-label="Mainstage developer panel">
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-background/95 px-6 py-5 backdrop-blur">
+        <div><p className="text-xs font-medium uppercase tracking-[0.16em] text-brand">Developer panel</p><h2 className="mt-1 text-lg font-medium">What Mainstage is thinking</h2></div>
+        <Button variant="ghost" size="icon" onClick={close} aria-label="Close developer panel"><X /></Button>
+      </header>
+      <div className="space-y-8 p-6 text-sm">
+        <PanelSection icon={Braces} title="Parsed Performance Brief"><CodeBlock value={brief} /></PanelSection>
+        <PanelSection icon={Database} title="Library summary">
+          {judgement ? <CodeBlock value={judgement.librarySummary} /> : <p className="text-muted-foreground">{mockLibrary.length} verified sample tracks. Open Performance Strategy to run judgement.</p>}
+        </PanelSection>
+        <PanelSection icon={Database} title="Discovery snapshot">
+          {judgement ? <CodeBlock value={judgement.snapshot} /> : <p className="text-muted-foreground">Judgement has not run yet.</p>}
+        </PanelSection>
+        <PanelSection icon={ListOrdered} title="Reasoning steps">
+          {judgement ? <ol className="space-y-3">{judgement.reasoningSteps.map((step, index) => <li key={step} className="flex gap-3"><span className="text-brand">{index + 1}.</span><span className="leading-6">{step}</span></li>)}</ol> : <p className="text-muted-foreground">Judgement has not run yet.</p>}
+        </PanelSection>
+        <PanelSection icon={ListOrdered} title="Recommendation scores">
+          {judgement ? <div className="space-y-4">{judgement.rankings.map((ranking) => (
+            <article key={ranking.track.id} className="rounded-xl border border-border p-4">
+              <div className="flex items-center justify-between gap-3"><p className="font-medium">#{ranking.rank} · {ranking.track.title}</p><Badge>{ranking.score}/100</Badge></div>
+              <p className="mt-1 text-xs text-muted-foreground">{ranking.track.artist}</p>
+              <dl className="mt-4 grid grid-cols-2 gap-2 text-xs">
+                {Object.entries(ranking.scoreBreakdown).map(([key, value]) => <div key={key} className="flex justify-between gap-3 rounded-md bg-secondary px-2.5 py-2"><dt>{scoreLabels[key] ?? key}</dt><dd className="font-medium">{value}</dd></div>)}
+              </dl>
+              <p className="mt-3 text-xs leading-5 text-muted-foreground">{ranking.reason}</p>
+            </article>
+          ))}</div> : <p className="text-muted-foreground">Judgement has not run yet.</p>}
+        </PanelSection>
+      </div>
+    </aside>
+  );
+}
+
+const scoreLabels: Record<string, string> = { intentFit: "Intent fit", collectionGap: "Collection gap", artistNovelty: "Artist novelty", labelNovelty: "Label novelty", freshness: "Freshness" };
+
+function PanelSection({ icon: Icon, title, children }: { icon: typeof Braces; title: string; children: React.ReactNode }) {
+  return <section><div className="mb-3 flex items-center gap-2"><Icon className="size-4 text-brand" /><h3 className="font-medium">{title}</h3></div>{children}</section>;
+}
+
+function CodeBlock({ value }: { value: unknown }) {
+  return <pre className="overflow-x-auto rounded-xl bg-secondary p-4 text-xs leading-5 text-secondary-foreground">{JSON.stringify(value, null, 2)}</pre>;
+}
