@@ -44,7 +44,7 @@ export function SideNavigation({ collapsed }: { collapsed: boolean }) {
       </NavLink>
       {!collapsed && (
         <div className="mt-auto mb-3 flex items-center gap-2 px-3 text-xs text-muted-foreground">
-          <BookOpen className="size-4" /> Sprint 1A foundation
+          <BookOpen className="size-4" /> Sprint 1B experience
         </div>
       )}
     </nav>

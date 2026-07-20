@@ -1,6 +1,7 @@
 import { Navigate, createBrowserRouter } from "react-router";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { ExportPage } from "@/features/export/pages/export-page";
 import { LibraryPage } from "@/features/library/pages/library-page";
 import { PerformancePlanPage } from "@/features/performance-plan/pages/performance-plan-page";
 import { PreparePage } from "@/features/prepare/pages/prepare-page";
@@ -17,6 +18,7 @@ export const router = createBrowserRouter([
       { path: "library", element: <LibraryPage /> },
       { path: "prepare", element: <PreparePage /> },
       { path: "performance-plan", element: <PerformancePlanPage /> },
+      { path: "export", element: <ExportPage /> },
       { path: "settings", element: <SettingsPage /> },
     ],
   },

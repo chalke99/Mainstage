@@ -4,16 +4,17 @@ import { ContentCard } from "@/components/layout/content-card";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/stores/app-store";
-
-const settings = [
-  { icon: HardDrive, title: "Music connections", copy: "No sources connected. Connector support begins in a future sprint.", action: "Manage" },
-  { icon: ShieldCheck, title: "Privacy and data", copy: "Local-first controls and clear AI data boundaries will live here.", action: "Review" },
-  { icon: Database, title: "Local storage", copy: "No application database is configured in Sprint 1A.", action: "Unavailable" },
-];
+import { usePreparationStore } from "@/stores/preparation-store";
 
 export function SettingsPage() {
   const theme = useAppStore((state) => state.theme);
   const toggleTheme = useAppStore((state) => state.toggleTheme);
+  const importStatus = usePreparationStore((state) => state.importStatus);
+  const settings = [
+    { icon: HardDrive, title: "Music connections", copy: importStatus === "ready" ? "Rekordbox Demo Library is active for this simulated session." : "No demo source is currently active.", action: "Demo only" },
+    { icon: ShieldCheck, title: "Privacy and data", copy: "All Sprint 1B workflow data remains in local browser state. No integrations are active.", action: "Review" },
+    { icon: Database, title: "Local storage", copy: "No SQLite or production persistence is configured in Sprint 1B.", action: "Unavailable" },
+  ];
 
   return (
     <div className="space-y-10">
@@ -35,7 +36,7 @@ export function SettingsPage() {
           <Info className="size-5 text-brand" />
           <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">About</p>
           <h2 className="mt-2 text-lg font-medium">Mainstage 0.1.0</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">Sprint 1A establishes the application shell, visual language, state, and architectural boundaries.</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">Sprint 1B validates a connected, explainable preparation journey using clearly labelled mock data.</p>
         </ContentCard>
       </section>
     </div>

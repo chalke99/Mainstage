@@ -1,6 +1,6 @@
 # Mainstage application architecture
 
-Sprint 1A establishes a desktop application foundation without implementing music, AI, persistence, connectors, or export.
+Sprint 1A established the desktop application foundation. Sprint 1B adds a mock-only interactive product journey without implementing AI, persistence, connectors, or export.
 
 ## Decisions
 
@@ -28,6 +28,12 @@ Business language lives under `src/domain`. It has no dependency on React, Tauri
 
 State stays local to components unless multiple features or the application shell genuinely need it. Zustand is not a substitute for domain models, server state, or future persistence.
 
+Sprint 1B keeps workflow state in a dedicated preparation store because the brief, mock import status, plan revisions, adjustments, and export simulation must survive route navigation. Transient loading choices, replacement selections, expanded details, and form drafts remain local to their screens.
+
+### Replaceable mock boundary
+
+The demonstration catalogue and deterministic plan fixture live under `src/mocks`. Components consume source-neutral domain models, not connector-shaped payloads. Future connector and AI work can replace these fixtures without rewriting the workflow UI or moving vendor concepts into the domain.
+
 ### Design tokens
 
 Semantic CSS custom properties in `src/styles/globals.css` define colour roles for both themes. Components consume semantic Tailwind utilities rather than literal colours. Tailwind's spacing scale supplies a consistent 4px foundation; type uses restrained native system faces to keep the desktop package independent of remote font loading.
@@ -42,4 +48,4 @@ Dependencies are limited to the requested stack and the small utilities needed b
 
 ## Sprint boundary
 
-All current data is presentational placeholder content. Disabled controls mark future behaviour. No placeholder should be mistaken for a working AI, connector, database, or export integration.
+All music and recommendation data is deterministic mock content. Every integration-like action is labelled as a simulation. No state should be mistaken for working AI, a connector, a database, filesystem access, or export integration.

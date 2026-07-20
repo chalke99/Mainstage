@@ -2,11 +2,13 @@
 
 An AI-powered preparation environment for DJs.
 
-## Sprint 1A
+## Sprint 1B
 
-This foundation includes the Tauri v2 desktop shell, React application, typed routes, Zustand UI preferences, shadcn-style primitives, responsive layout, and dark/light design tokens.
+The project includes the Tauri v2 desktop shell, React application, typed routes, Zustand state, shadcn-style primitives, responsive layout, and dark/light design tokens.
 
-It intentionally contains no AI, database, music connector, Rekordbox, or export functionality.
+Sprint 1B adds a connected interactive demonstration: mock Rekordbox onboarding, a 60-track mock collection, editable event brief, deterministic six-phase performance plan, local adjustments, and simulated export confirmation.
+
+It intentionally contains no AI, database, real music connector, Rekordbox parsing, filesystem access, or real export functionality.
 
 ## Development
 
