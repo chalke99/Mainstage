@@ -39,7 +39,7 @@ export function AppShell() {
             <Button variant="ghost" size="icon" onClick={toggleNavigation} className="hidden md:inline-flex" aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}>
               {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
             </Button>
-            <span className="hidden text-xs text-muted-foreground sm:inline">Local workspace</span>
+            <span className="hidden text-xs text-muted-foreground sm:inline">Preparation workspace</span>
           </div>
           <ThemeToggle />
         </header>

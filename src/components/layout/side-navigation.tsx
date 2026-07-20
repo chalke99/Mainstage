@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 
 const navigation = [
   { label: "Welcome", to: "/welcome", icon: House },
-  { label: "Library", to: "/library", icon: Library },
-  { label: "Prepare", to: "/prepare", icon: Sparkles },
-  { label: "Performance Plan", to: "/performance-plan", icon: ListMusic },
+  { label: "Music Library", to: "/library", icon: Library },
+  { label: "Prepare Event", to: "/prepare", icon: Sparkles },
+  { label: "Performance Strategy", to: "/performance-plan", icon: ListMusic },
 ];
 
 export function SideNavigation({ collapsed }: { collapsed: boolean }) {
@@ -42,11 +42,7 @@ export function SideNavigation({ collapsed }: { collapsed: boolean }) {
         <Settings2 className="size-[18px]" />
         {!collapsed && <span>Settings</span>}
       </NavLink>
-      {!collapsed && (
-        <div className="mt-auto mb-3 flex items-center gap-2 px-3 text-xs text-muted-foreground">
-          <BookOpen className="size-4" /> Sprint 1B experience
-        </div>
-      )}
+      {!collapsed && <div className="mt-auto mb-3 flex items-center gap-2 px-3 text-xs text-muted-foreground"><BookOpen className="size-4" /> Private preparation space</div>}
     </nav>
   );
 }

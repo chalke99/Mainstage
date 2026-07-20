@@ -40,7 +40,7 @@ export function PreparePage() {
   return (
     <div className="space-y-10">
       <WorkflowProgress current="brief" />
-      <PageHeader eyebrow="Describe the event" title="What are you preparing for?" description="Give Mainstage the context that shapes good judgement. The demonstration brief is ready to use and remains fully editable." />
+      <PageHeader eyebrow="Prepare event" title="What are you preparing for?" description="Start with the room, the people, and the journey you want to create." />
 
       <form onSubmit={submit} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <ContentCard className="space-y-7 p-7 md:p-8">
@@ -63,14 +63,14 @@ export function PreparePage() {
           </details>
 
           <div className="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-muted-foreground">This sprint generates a deterministic local demonstration.</p>
-            <Button type="submit" disabled={generating}>{generating ? <><LoaderCircle className="animate-spin" /> Preparing the journey…</> : <>Prepare performance plan <ArrowRight /></>}</Button>
+            <p className="text-xs text-muted-foreground">You can return and refine the brief at any time.</p>
+            <Button type="submit" disabled={generating}>{generating ? <><LoaderCircle className="animate-spin" /> Shaping the journey…</> : <>Create performance strategy <ArrowRight /></>}</Button>
           </div>
         </ContentCard>
 
         <aside className="space-y-5">
           <ContentCard><Sparkles className="size-5 text-brand" /><h2 className="mt-5 font-medium">Intent before genre</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">The brief begins with the event, audience, role, and intended journey. Musical labels support that context rather than replacing it.</p></ContentCard>
-          <ContentCard><Clock3 className="size-5 text-brand" /><p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Demonstration thesis</p><p className="mt-3 text-sm leading-6">Support the room rather than dominate it. Build trust slowly, earn a communal sunset peak, and leave a warm handover.</p></ContentCard>
+          <ContentCard><Clock3 className="size-5 text-brand" /><p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Performance thesis</p><p className="mt-3 text-sm leading-6">Support the room rather than dominate it. Build trust slowly, earn a communal sunset peak, and leave a warm handover.</p></ContentCard>
         </aside>
       </form>
     </div>

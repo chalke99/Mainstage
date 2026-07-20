@@ -6,13 +6,14 @@ import { demoBrief } from "@/mocks/demo-brief";
 import { createMockPerformancePlan } from "@/mocks/performance-plan";
 
 type PreparationState = {
-  ecosystem: "rekordbox" | null;
+  onboardingVersion: number;
+  djSoftware: DjSoftware | null;
   importStatus: ImportStatus;
   brief: EventBrief;
   plan: PerformancePlan | null;
   exportStatus: ExportStatus;
   destinationName: string;
-  selectEcosystem: () => void;
+  selectDjSoftware: (software: DjSoftware) => void;
   setImportStatus: (status: ImportStatus) => void;
   updateBrief: (brief: EventBrief) => void;
   generatePlan: () => void;
@@ -23,19 +24,22 @@ type PreparationState = {
   setSectionInstruction: (sectionId: string, instruction: string) => void;
   setDestinationName: (name: string) => void;
   setExportStatus: (status: ExportStatus) => void;
-  resetDemo: () => void;
+  resetPreparation: () => void;
 };
+
+export type DjSoftware = "rekordbox" | "traktor" | "serato" | "engine-dj" | "virtualdj" | "other";
 
 export const usePreparationStore = create<PreparationState>()(
   persist(
     (set, get) => ({
-      ecosystem: null,
+      onboardingVersion: 0,
+      djSoftware: null,
       importStatus: "not-started",
       brief: demoBrief,
       plan: null,
       exportStatus: "not-started",
       destinationName: `${demoBrief.eventName} — Mainstage`,
-      selectEcosystem: () => set({ ecosystem: "rekordbox" }),
+      selectDjSoftware: (djSoftware) => set({ djSoftware, onboardingVersion: 1 }),
       setImportStatus: (importStatus) => set({ importStatus }),
       updateBrief: (brief) => set({ brief, exportStatus: "not-started", destinationName: `${brief.eventName} — Mainstage` }),
       generatePlan: () => {
@@ -60,9 +64,9 @@ export const usePreparationStore = create<PreparationState>()(
       setSectionInstruction: (sectionId, instruction) => set((state) => ({ plan: updateSection(state.plan, sectionId, (section) => ({ ...section, instruction: instruction.trim() || undefined })) })),
       setDestinationName: (destinationName) => set({ destinationName }),
       setExportStatus: (exportStatus) => set({ exportStatus }),
-      resetDemo: () => set({ ecosystem: null, importStatus: "not-started", brief: demoBrief, plan: null, exportStatus: "not-started", destinationName: `${demoBrief.eventName} — Mainstage` }),
+      resetPreparation: () => set({ onboardingVersion: 1, importStatus: "ready", brief: demoBrief, plan: null, exportStatus: "not-started", destinationName: `${demoBrief.eventName} — Mainstage` }),
     }),
-    { name: "mainstage-demo-preparation" },
+    { name: "mainstage-preparation-preview" },
   ),
 );
 

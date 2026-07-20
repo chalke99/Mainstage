@@ -1,9 +1,12 @@
 node_modules
 .pnpm-store
+.cargo-mainstage
+.rustup-mainstage
 dist
 .vite
 target
 src-tauri/target
+src-tauri/gen
 .DS_Store
 *.log
 .env

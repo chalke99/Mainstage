@@ -1,5 +1,11 @@
 # Mainstage founder review
 
+## Launch Mainstage
+
+Open `dist/Mainstage.app` from Finder. No terminal, local server, JavaScript environment, account, or environment variables are required.
+
+This milestone build targets Apple Silicon Macs and is locally signed for direct review on the build machine.
+
 ## The experience
 
 Approach Mainstage as a DJ preparing an afternoon terrace performance for a mixed crowd. The demonstration is pre-filled so you can focus on the product judgement rather than setup.
@@ -9,12 +15,12 @@ Allow 8–10 minutes for the complete journey.
 ## Suggested walkthrough
 
 1. **Welcome** — Select Rekordbox and continue. Notice whether the product purpose and safety boundary are clear before you act.
-2. **Library** — Choose **Import demo library**. Review whether the summary communicates enough trust and readiness without turning into library administration.
-3. **Describe the event** — Read the pre-filled Golden Hour Terrace brief. Change any one detail, then prepare the performance plan. Optional exclusions are available only if you want them.
-4. **Performance plan** — Begin with the overall journey: Arrival, Build, Momentum, Peak, Release, and Closing. Then inspect several individual track explanations and sequence notes.
+2. **Music Library** — Choose **Scan music library**. Review whether the summary communicates enough trust and readiness without turning into library administration.
+3. **Prepare Event** — Read the pre-filled Golden Hour Terrace brief. Change any one detail, then create the performance strategy. Optional exclusions are available only if you want them.
+4. **Performance Strategy** — Begin with the overall journey: Arrival, Build, Momentum, Peak, Release, and Closing. Then inspect several individual track explanations and sequence notes.
 5. **Make it yours** — Try moving a track, removing one, replacing one with a mock alternative, changing a phase's energy, and applying a direction such as “more familiar” or “less intense.”
 6. **Change the intent** — Return to the brief, edit it, and regenerate. The revision indicator confirms a new demonstration plan.
-7. **Export** — Review the playlist name, track count, availability, warning, and destination. Complete the simulated Rekordbox export and read the final confirmation carefully.
+7. **Export** — Review the playlist name, track count, availability, and destination. Choose **Export playlist** and read the final confirmation carefully.
 8. **Appearance** — Switch between dark and light themes at any point using the control in the top-right corner.
 
 For the recoverable error experience, use **Preview import error state** before importing the library normally.

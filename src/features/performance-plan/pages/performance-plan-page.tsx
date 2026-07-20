@@ -43,7 +43,7 @@ export function PerformancePlanPage() {
     <div className="space-y-10">
       <WorkflowProgress current="plan" />
       <PageHeader
-        eyebrow={`Performance plan · revision ${plan.revision}`}
+        eyebrow={`Performance strategy · revision ${plan.revision}`}
         title={plan.eventName}
         description={plan.thesis}
         action={<div className="flex gap-2"><Button variant="outline" onClick={() => navigate("/prepare")}><ArrowLeft /> Edit brief</Button><Button onClick={() => navigate("/export")}>Review export <ArrowRight /></Button></div>}
@@ -99,7 +99,7 @@ export function PerformancePlanPage() {
         ))}
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs text-muted-foreground">Every change is deterministic and local to this development demonstration.</p><Button onClick={() => navigate("/export")}>Review simulated export <ArrowRight /></Button></div>
+      <div className="flex flex-col gap-4 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs text-muted-foreground">Happy with the journey? Take it back to your music library.</p><Button onClick={() => navigate("/export")}>Review export <ArrowRight /></Button></div>
     </div>
   );
 }
@@ -125,7 +125,7 @@ function PlanTrackRow({ section, planTrack, index, replacement, onReplacementCha
         </div>
       </div>
       <div className="mt-4 flex flex-col gap-2 border-t border-border/60 pt-4 sm:flex-row sm:items-center sm:justify-end">
-        <Select aria-label={`Alternative for ${track.title}`} value={replacement} onChange={(event) => onReplacementChange(event.target.value)} className="sm:max-w-72"><option value="">Choose a mock alternative…</option>{section.alternatives.map((id) => { const alternative = mockTrackById.get(id); return alternative ? <option key={id} value={id}>{alternative.title} — {alternative.artist}</option> : null; })}</Select>
+        <Select aria-label={`Alternative for ${track.title}`} value={replacement} onChange={(event) => onReplacementChange(event.target.value)} className="sm:max-w-72"><option value="">Choose an alternative…</option>{section.alternatives.map((id) => { const alternative = mockTrackById.get(id); return alternative ? <option key={id} value={id}>{alternative.title} — {alternative.artist}</option> : null; })}</Select>
         <Button variant="outline" size="sm" onClick={onReplace} disabled={!replacement}><Replace /> Replace</Button>
       </div>
     </article>

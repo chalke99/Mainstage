@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 
 const steps = [
   { id: "connect", label: "Connect music" },
-  { id: "brief", label: "Describe event" },
-  { id: "plan", label: "Performance plan" },
+  { id: "brief", label: "Prepare event" },
+  { id: "plan", label: "Performance strategy" },
   { id: "export", label: "Export" },
 ] as const;
 
