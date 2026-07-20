@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { WorkflowProgress } from "@/components/workflow/workflow-progress";
+import { DiscoveryRadar } from "@/discovery/components/discovery-radar";
 import type { PerformanceSection, PlanTrack, SectionEnergy } from "@/domain/models/preparation";
 import { mockTrackById } from "@/mocks/library";
 import { usePreparationStore } from "@/stores/preparation-store";
@@ -19,6 +20,7 @@ const energyLabels: Record<SectionEnergy, string> = { 1: "Open", 2: "Warm", 3: "
 export function PerformancePlanPage() {
   const navigate = useNavigate();
   const plan = usePreparationStore((state) => state.plan);
+  const brief = usePreparationStore((state) => state.brief);
   const removeTrack = usePreparationStore((state) => state.removeTrack);
   const replaceTrack = usePreparationStore((state) => state.replaceTrack);
   const moveTrack = usePreparationStore((state) => state.moveTrack);
@@ -99,6 +101,8 @@ export function PerformancePlanPage() {
         ))}
       </div>
 
+      <DiscoveryRadar brief={brief} />
+
       <div className="flex flex-col gap-4 border-t border-border pt-7 sm:flex-row sm:items-center sm:justify-between"><p className="text-xs text-muted-foreground">Happy with the journey? Take it back to your music library.</p><Button onClick={() => navigate("/export")}>Review export <ArrowRight /></Button></div>
     </div>
   );
@@ -114,7 +118,7 @@ function PlanTrackRow({ section, planTrack, index, replacement, onReplacementCha
         <AlbumArt seed={track.id} />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1"><h3 className="font-medium">{track.title}</h3><span className="text-sm text-muted-foreground">— {track.artist}</span><Badge className="border-0 bg-brand/10 text-brand">{track.roles[0]}</Badge></div>
-          <p className="mt-1 text-xs text-muted-foreground">{track.bpm} BPM · {track.musicalKey} · {track.genre} · {formatDuration(track.durationSeconds)} · {track.source}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{[`${track.bpm} BPM`, track.musicalKey, track.genre, track.label, track.durationSeconds ? formatDuration(track.durationSeconds) : undefined, track.source].filter(Boolean).join(" · ")}</p>
           <p className="mt-3 text-sm leading-6">{planTrack.reason}</p>
           {planTrack.transitionNote && <p className="mt-2 text-xs leading-5 text-muted-foreground"><span className="font-medium text-foreground">Sequence note:</span> {planTrack.transitionNote}</p>}
         </div>

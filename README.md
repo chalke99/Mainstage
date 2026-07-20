@@ -8,7 +8,7 @@ The project includes the Tauri v2 desktop shell, React application, typed routes
 
 Sprint 2 establishes Mainstage's first intelligence-shaped interaction: the DJ describes a performance naturally, Mainstage deterministically interprets it into an editable brief, and that brief drives a six-phase Performance Strategy.
 
-It intentionally contains no AI service, database, real music connector, Rekordbox parsing, filesystem access, or real export functionality.
+It intentionally contains no AI service, database, real music connector, Rekordbox parsing, filesystem access, or real export functionality. Sprint 2A adds a small, dated snapshot of genuine Beatport releases behind a source-neutral discovery boundary.
 
 ## Launch the founder review
 
@@ -56,3 +56,5 @@ pnpm build
 ```
 
 See `ARCHITECTURE.md` for folder boundaries and architectural decisions.
+
+See `DISCOVERY.md` for snapshot provenance, refresh, validation, and provider-extension guidance.

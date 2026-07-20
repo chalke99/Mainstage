@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "discovery:refresh": "node scripts/refresh-discovery-snapshot.mjs",
+    "discovery:validate": "node scripts/refresh-discovery-snapshot.mjs --validate-only",
     "package:macos": "bash scripts/package-macos.sh",
     "preview": "vite preview",
     "tauri": "tauri"

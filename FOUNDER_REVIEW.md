@@ -38,7 +38,7 @@ For the recoverable error experience, use **Preview import error state** before 
 
 ## Known limitations
 
-- All music, history, recommendations, and availability are mock data.
+- The sample library and Discovery Radar use verified Beatport music metadata; library ownership, history, recommendations, and availability remain demonstration states.
 - Plan generation is deterministic and does not call AI.
 - Most brief edits do not yet alter the chosen tracks.
 - Phase energy and written directions are reflected in the experience but do not rescore the catalogue.

@@ -33,9 +33,8 @@ export function LibraryPage() {
   };
 
   const available = mockLibrary.filter((track) => track.availability === "available").length;
-  const recentlyPlayed = mockLibrary.filter((track) => track.lastPlayed).length;
   const genres = new Set(mockLibrary.map((track) => track.genre)).size;
-  const favourites = mockLibrary.filter((track) => track.rating === 5).length;
+  const labels = new Set(mockLibrary.map((track) => track.label).filter(Boolean)).size;
 
   return (
     <div className="space-y-10">
@@ -71,8 +70,8 @@ export function LibraryPage() {
             {[
               { label: "Tracks", value: mockLibrary.length, detail: `${available} available`, icon: Music2 },
               { label: "Genres", value: genres, detail: "Source labels preserved", icon: FolderOpen },
-              { label: "Recently played", value: recentlyPlayed, detail: "Recent sessions", icon: History },
-              { label: "Favourites", value: favourites, detail: "Rated five stars", icon: Star },
+              { label: "Labels", value: labels, detail: "Verified release metadata", icon: History },
+              { label: "Source", value: "Beatport", detail: "Captured 20 July 2026", icon: Star },
             ].map(({ label, value, detail, icon: Icon }) => <ContentCard key={label} className="flex items-center justify-between"><div><p className="text-xs text-muted-foreground">{label}</p><p className="mt-2 text-2xl font-semibold">{value}</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></div><Icon className="size-5 text-brand" /></ContentCard>)}
           </section>
 
@@ -83,7 +82,7 @@ export function LibraryPage() {
                 <div key={track.id} className="flex items-center gap-4 border-b border-border/70 p-4 last:border-b-0">
                   <AlbumArt seed={track.id} size="sm" />
                   <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{track.title}</p><p className="truncate text-xs text-muted-foreground">{track.artist} · {track.genre}</p></div>
-                  <div className="hidden text-right text-xs text-muted-foreground sm:block"><p>{track.bpm} BPM · {track.musicalKey}</p><p className="mt-1">{"★".repeat(track.rating)}</p></div>
+                  <div className="hidden text-right text-xs text-muted-foreground sm:block"><p>{track.bpm} BPM · {track.musicalKey}</p><p className="mt-1">{track.label}</p></div>
                 </div>
               ))}
             </ContentCard>

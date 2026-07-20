@@ -10,14 +10,16 @@ export type LibraryTrack = {
   bpm: number;
   musicalKey: MusicalKey;
   genre: string;
-  durationSeconds: number;
-  rating: 1 | 2 | 3 | 4 | 5;
-  comments: string;
+  durationSeconds?: number;
+  rating?: 1 | 2 | 3 | 4 | 5;
+  comments?: string;
+  label?: string;
+  sourceUrl?: string;
   source: string;
   availability: TrackAvailability;
   lastPlayed?: string;
   roles: TrackRole[];
-  familiarity: "low" | "medium" | "high";
+  familiarity?: "low" | "medium" | "high";
 };
 
 export type DjRole = "opener" | "support" | "headline" | "closing";
