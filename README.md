@@ -10,16 +10,48 @@ Sprint 1B adds a connected interactive demonstration: mock Rekordbox onboarding,
 
 It intentionally contains no AI, database, real music connector, Rekordbox parsing, filesystem access, or real export functionality.
 
-## Development
+## Run the founder review
 
-Prerequisites: Node.js, pnpm, Rust, and the platform dependencies required by Tauri v2.
+The quickest route requires:
+
+- Node.js 20 or newer
+- pnpm 10 or newer
 
 ```sh
 pnpm install
 pnpm dev
+```
+
+Open [http://localhost:1420](http://localhost:1420) and begin at Welcome. No environment variables or external accounts are required.
+
+See [FOUNDER_REVIEW.md](./FOUNDER_REVIEW.md) for the product walkthrough and feedback prompts.
+
+## Desktop application
+
+Running the native shell additionally requires:
+
+- Rust installed through rustup
+- The platform prerequisites from the Tauri v2 setup guide
+- On macOS, Xcode Command Line Tools
+
+```sh
+pnpm install
 pnpm tauri dev
+```
+
+## Production builds
+
+Build the web application:
+
+```sh
 pnpm build
+pnpm preview
+```
+
+Build the native application and installer:
+
+```sh
 pnpm tauri build
 ```
 
-See `ARCHITECTURE.md` for folder boundaries and architectural decisions.
+No environment variables are currently used. See `ARCHITECTURE.md` for folder boundaries and architectural decisions.
