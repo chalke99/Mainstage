@@ -2,9 +2,17 @@
 
 > Every great set starts before the booth.
 
-Mainstage is an AI-powered preparation environment for DJs who care about their craft. A DJ describes the performance, reviews a structured strategy grounded in their music library, considers a small number of relevant discoveries, and retains control over every decision.
+I built Mainstage because preparing for a DJ set is fragmented. Your library lives in one place, discovery in another, notes somewhere else, and the reasoning behind your choices mostly stays in your head. Mainstage brings those pieces together, helping you prepare with evidence-based recommendations while keeping the DJ in control.
 
 Mainstage is not DJ software, an autoplay engine, or a replacement for taste. Rekordbox remains the library; Mainstage helps the DJ prepare.
+
+It does five things deliberately well:
+
+- understands the performance you are trying to create;
+- analyses the strengths and gaps in your library;
+- surfaces a small number of relevant discoveries;
+- explains why each recommendation deserves attention; and
+- asks GPT-5.6 to review the deterministic analysis rather than replace it.
 
 [Watch the 30-second demonstration](demo/Mainstage-Build-Week-Demo.mp4)
 
@@ -165,7 +173,7 @@ Mainstage's competition story is deliberately architectural:
 4. The interface shows both opinions and their evidence.
 5. The DJ remains in control.
 
-The result demonstrates why AI makes Mainstage more valuable than traditional library administration without turning the product into a generic playlist generator.
+The interesting part is not that a model can recommend music. It is that Mainstage makes a reproducible judgement first, gives GPT-5.6 room to challenge it, shows the DJ both views, and never hides who makes the final decision.
 
 ## Current scope
 
