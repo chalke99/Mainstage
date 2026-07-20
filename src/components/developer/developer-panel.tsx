@@ -3,6 +3,7 @@ import { Braces, Database, ListOrdered, Scale, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { mockLibrary } from "@/mocks/library";
+import { useAppStore } from "@/stores/app-store";
 import { useDeveloperStore } from "@/stores/developer-store";
 import { usePreparationStore } from "@/stores/preparation-store";
 
@@ -15,6 +16,7 @@ export function DeveloperPanel() {
   const aiReviewStatus = useDeveloperStore((state) => state.aiReviewStatus);
   const aiReviewError = useDeveloperStore((state) => state.aiReviewError);
   const brief = usePreparationStore((state) => state.brief);
+  const resetOpening = useAppStore((state) => state.resetOpening);
   if (!open) return null;
 
   return (
@@ -24,6 +26,11 @@ export function DeveloperPanel() {
         <Button variant="ghost" size="icon" onClick={close} aria-label="Close developer panel"><X /></Button>
       </header>
       <div className="space-y-8 p-6 text-sm">
+        <div className="rounded-xl border border-border bg-secondary/50 p-4">
+          <p className="font-medium">Competition demo</p>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">Reset the versioned first-run state so the opening scene appears again immediately.</p>
+          <Button variant="outline" size="sm" className="mt-3" onClick={() => { resetOpening(); close(); }}>Reset opening scene</Button>
+        </div>
         <PanelSection icon={Braces} title="Parsed Performance Brief"><CodeBlock value={brief} /></PanelSection>
         <PanelSection icon={Database} title="Library summary">
           {judgement ? <CodeBlock value={judgement.librarySummary} /> : <p className="text-muted-foreground">{mockLibrary.length} verified sample tracks. Open Performance Strategy to run judgement.</p>}

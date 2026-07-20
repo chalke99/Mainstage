@@ -20,7 +20,11 @@ No JavaScript or Rust development environment is required to review the packaged
 2. Open `dist`.
 3. Double-click `Mainstage.app`.
 
-The current build is compiled for Apple Silicon Macs. It is locally ad-hoc signed and has been launch-verified on the build machine. Begin at Welcome.
+The current build is compiled for Apple Silicon Macs. It is locally ad-hoc signed and has been launch-verified on the build machine. On first launch, choose **Begin** from the opening scene. Mainstage remembers that choice for version 0.2 so returning DJs go directly to their workspace.
+
+To restore the opening scene for a competition demonstration, press **⌘⇧D** and choose **Reset opening scene**.
+
+A 30-second visual walkthrough is available at `demo/Mainstage-Build-Week-Demo.mp4`. Rebuild it from the captured milestone frames with `scripts/create-demo-video.sh`.
 
 See [FOUNDER_REVIEW.md](./FOUNDER_REVIEW.md) for the product walkthrough and feedback prompts.
 

@@ -4,6 +4,8 @@
 
 Open `dist/Mainstage.app` from Finder. No terminal, local server, JavaScript environment, or account is required for the complete deterministic experience. The optional GPT-5.6 review requires `OPENAI_API_KEY` to be configured as described in `README.md`.
 
+The version 0.2 opening scene appears on first launch. For a repeat demonstration, press **⌘⇧D**, choose **Reset opening scene**, and Mainstage will return to it immediately.
+
 This milestone build targets Apple Silicon Macs and is locally signed for direct review on the build machine.
 
 ## The experience
@@ -14,14 +16,15 @@ Allow 8–10 minutes for the complete journey.
 
 ## Suggested walkthrough
 
-1. **Welcome** — Select Rekordbox and continue. Notice whether the product purpose and safety boundary are clear before you act.
-2. **Music Library** — Choose **Scan music library**. Review whether the summary communicates enough trust and readiness without turning into library administration.
-3. **Prepare Event** — Describe the gig in your own words, then choose **Understand this performance**. Review whether the structured brief feels musically literate and trustworthy before creating the performance strategy.
-4. **Performance Strategy** — Begin with the overall journey: Arrival, Build, Momentum, Peak, Release, and Closing. Then inspect several individual track explanations and sequence notes. At Discovery Radar, compare **Mainstage analysis** with the optional **AI review**.
-5. **Make it yours** — Try moving a track, removing one, replacing one with a mock alternative, changing a phase's energy, and applying a direction such as “more familiar” or “less intense.”
-6. **Change the intent** — Return to the brief, edit it, and regenerate. The revision indicator confirms a new demonstration plan.
-7. **Export** — Review the playlist name, track count, availability, and destination. Choose **Export playlist** and read the final confirmation carefully.
-8. **Appearance** — Switch between dark and light themes at any point using the control in the top-right corner.
+1. **Opening scene** — Read the product promise, then choose **Begin**. Notice whether this feels like deliberately entering preparation mode rather than dismissing a loading screen.
+2. **Welcome** — Select Rekordbox and continue. Notice whether the product purpose and safety boundary are clear before you act.
+3. **Music Library** — Choose **Scan music library**. Review whether the summary communicates enough trust and readiness without turning into library administration.
+4. **Prepare Event** — Describe the gig in your own words, then choose **Understand this performance**. Review whether the structured brief feels musically literate and trustworthy before creating the performance strategy.
+5. **Performance Strategy** — Begin with the overall journey: Arrival, Build, Momentum, Peak, Release, and Closing. Then inspect several individual track explanations and sequence notes. At Discovery Radar, compare **Mainstage analysis** with the optional **AI review**.
+6. **Make it yours** — Try moving a track, removing one, replacing one with a mock alternative, changing a phase's energy, and applying a direction such as “more familiar” or “less intense.”
+7. **Change the intent** — Return to the brief, edit it, and regenerate. The revision indicator confirms a new demonstration plan.
+8. **Export** — Review the playlist name, track count, availability, and destination. Choose **Export playlist** and read the final confirmation carefully.
+9. **Appearance** — Switch between dark and light themes at any point using the control in the top-right corner.
 
 For the recoverable error experience, use **Preview import error state** before importing the library normally.
 
