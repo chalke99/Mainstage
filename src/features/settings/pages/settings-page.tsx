@@ -13,7 +13,7 @@ export function SettingsPage() {
   const djSoftware = usePreparationStore((state) => state.djSoftware);
   const softwareName = ({ rekordbox: "Rekordbox", traktor: "Traktor", serato: "Serato", "engine-dj": "Engine DJ", virtualdj: "VirtualDJ", other: "Other" } as const)[djSoftware ?? "other"];
   const settings = [
-    { icon: HardDrive, title: "DJ software", copy: importStatus === "ready" ? `${softwareName} music library is ready.` : `${softwareName} is selected.`, action: "Connected" },
+    { icon: HardDrive, title: "Music library", copy: importStatus === "ready" ? `Your ${softwareName} music is ready.` : `${softwareName} is ready to scan.`, action: "Ready" },
     { icon: ShieldCheck, title: "Privacy and data", copy: "Your preparation stays private and under your control.", action: "Review" },
     { icon: Database, title: "Preparation history", copy: "Saved preparation history is not available yet.", action: "Unavailable" },
   ];

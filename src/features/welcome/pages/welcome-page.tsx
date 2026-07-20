@@ -34,8 +34,6 @@ export function WelcomePage() {
     navigate("/library");
   };
 
-  const connectedLabel = softwareOptions.find((option) => option.id === djSoftware)?.label;
-
   return (
     <div className="space-y-10">
       <WorkflowProgress current="connect" />
@@ -52,7 +50,7 @@ export function WelcomePage() {
           <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-muted-foreground">Connect your music library and prepare every performance with intention.</p>
           {!onboardingOpen && (
             <div className="mt-9 flex flex-col items-center gap-4">
-              <p className="flex items-center gap-2 text-sm text-muted-foreground"><Check className="size-4 text-brand" /> {connectedLabel} connected</p>
+              <p className="flex items-center gap-2 text-sm text-muted-foreground"><Check className="size-4 text-brand" /> Your music is ready.</p>
               <Button onClick={() => navigate("/library")}>Open music library <ArrowRight /></Button>
             </div>
           )}
