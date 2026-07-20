@@ -1,4 +1,4 @@
-import { Braces, Database, ListOrdered, X } from "lucide-react";
+import { Braces, Database, ListOrdered, Scale, X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,10 @@ export function DeveloperPanel() {
   const open = useDeveloperStore((state) => state.panelOpen);
   const close = useDeveloperStore((state) => state.closePanel);
   const judgement = useDeveloperStore((state) => state.judgement);
+  const evidencePacket = useDeveloperStore((state) => state.evidencePacket);
+  const aiReview = useDeveloperStore((state) => state.aiReview);
+  const aiReviewStatus = useDeveloperStore((state) => state.aiReviewStatus);
+  const aiReviewError = useDeveloperStore((state) => state.aiReviewError);
   const brief = usePreparationStore((state) => state.brief);
   if (!open) return null;
 
@@ -42,6 +46,21 @@ export function DeveloperPanel() {
             </article>
           ))}</div> : <p className="text-muted-foreground">Judgement has not run yet.</p>}
         </PanelSection>
+        <PanelSection icon={Scale} title="Rule engine ↔ AI comparison">
+          {!evidencePacket ? <p className="text-muted-foreground">Open Performance Strategy to prepare the evidence packet.</p> : <div className="space-y-4">
+            <ComparisonBlock label="Rule-engine verdict"><p className="leading-6">{evidencePacket.ruleEngineVerdict}</p></ComparisonBlock>
+            <ComparisonBlock label="AI verdict">
+              {aiReview ? <p className="leading-6">{aiReview.verdict}</p> : <p className="text-muted-foreground">{aiReviewStatus === "reviewing" ? "GPT-5.6 is reviewing the evidence…" : aiReviewError ? `Unavailable: ${aiReviewError}` : "Not requested. The deterministic verdict remains active."}</p>}
+            </ComparisonBlock>
+            <ComparisonList label="Agreements" items={aiReview?.agreements ?? []} />
+            <ComparisonList label="Disagreements" items={aiReview?.disagreements ?? []} />
+            <ComparisonList label="Evidence used" items={aiReview?.evidenceUsed ?? []} />
+            <ComparisonList label="Assumptions challenged" items={aiReview?.challengedAssumptions ?? []} />
+          </div>}
+        </PanelSection>
+        <PanelSection icon={Braces} title="Compact evidence packet">
+          {evidencePacket ? <CodeBlock value={evidencePacket} /> : <p className="text-muted-foreground">Evidence has not been prepared yet.</p>}
+        </PanelSection>
       </div>
     </aside>
   );
@@ -55,4 +74,12 @@ function PanelSection({ icon: Icon, title, children }: { icon: typeof Braces; ti
 
 function CodeBlock({ value }: { value: unknown }) {
   return <pre className="overflow-x-auto rounded-xl bg-secondary p-4 text-xs leading-5 text-secondary-foreground">{JSON.stringify(value, null, 2)}</pre>;
+}
+
+function ComparisonBlock({ label, children }: { label: string; children: React.ReactNode }) {
+  return <div className="rounded-xl border border-border p-4"><p className="mb-2 text-xs font-medium uppercase tracking-[0.12em] text-brand">{label}</p>{children}</div>;
+}
+
+function ComparisonList({ label, items }: { label: string; items: string[] }) {
+  return <ComparisonBlock label={label}>{items.length > 0 ? <ul className="space-y-2">{items.map((item) => <li key={item} className="flex gap-2 leading-5"><span className="text-brand">•</span><span>{item}</span></li>)}</ul> : <p className="text-muted-foreground">Available after AI review.</p>}</ComparisonBlock>;
 }

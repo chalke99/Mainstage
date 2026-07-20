@@ -8,9 +8,9 @@ The project includes the Tauri v2 desktop shell, React application, typed routes
 
 Sprint 2 establishes Mainstage's first intelligence-shaped interaction: the DJ describes a performance naturally, Mainstage deterministically interprets it into an editable brief, and that brief drives a six-phase Performance Strategy.
 
-Sprint 2B adds deterministic musical judgement: Mainstage audits the verified library, identifies a preparation gap, ranks all cached discovery releases, and explains why only three deserve attention. Press **⌘⇧D** to inspect the complete reasoning trace.
+Sprint 2B adds deterministic musical judgement: Mainstage audits the verified library, identifies a preparation gap, ranks all cached discovery releases, and explains why only three deserve attention. The narrow GPT-5.6 review can then challenge that judgement without changing it. Press **⌘⇧D** to inspect the evidence and verdict comparison.
 
-It intentionally contains no AI service, database, real music connector, Rekordbox parsing, filesystem access, or real export functionality. Sprint 2A adds a small, dated snapshot of genuine Beatport releases behind a source-neutral discovery boundary.
+It intentionally contains no database, real music connector, Rekordbox parsing, filesystem access, or real export functionality. Sprint 2A adds a small, dated snapshot of genuine Beatport releases behind a source-neutral discovery boundary.
 
 ## Launch the founder review
 
@@ -39,7 +39,17 @@ pnpm install
 pnpm tauri dev
 ```
 
-No environment variables are currently used.
+`OPENAI_API_KEY` is optional. Without it, Mainstage continues with deterministic judgement and clearly reports that AI review is unavailable. The key is read only by the native application process and is never bundled into the React application.
+
+For a Finder-launched review session on macOS, make the key available to GUI applications before opening Mainstage:
+
+```sh
+read -s MAINSTAGE_REVIEW_KEY
+launchctl setenv OPENAI_API_KEY "$MAINSTAGE_REVIEW_KEY"
+unset MAINSTAGE_REVIEW_KEY
+```
+
+After the review, remove it from the GUI session with `launchctl unsetenv OPENAI_API_KEY`.
 
 ## Produce the macOS review build
 

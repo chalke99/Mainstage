@@ -2,7 +2,7 @@
 
 ## Launch Mainstage
 
-Open `dist/Mainstage.app` from Finder. No terminal, local server, JavaScript environment, account, or environment variables are required.
+Open `dist/Mainstage.app` from Finder. No terminal, local server, JavaScript environment, or account is required for the complete deterministic experience. The optional GPT-5.6 review requires `OPENAI_API_KEY` to be configured as described in `README.md`.
 
 This milestone build targets Apple Silicon Macs and is locally signed for direct review on the build machine.
 
@@ -17,7 +17,7 @@ Allow 8–10 minutes for the complete journey.
 1. **Welcome** — Select Rekordbox and continue. Notice whether the product purpose and safety boundary are clear before you act.
 2. **Music Library** — Choose **Scan music library**. Review whether the summary communicates enough trust and readiness without turning into library administration.
 3. **Prepare Event** — Describe the gig in your own words, then choose **Understand this performance**. Review whether the structured brief feels musically literate and trustworthy before creating the performance strategy.
-4. **Performance Strategy** — Begin with the overall journey: Arrival, Build, Momentum, Peak, Release, and Closing. Then inspect several individual track explanations and sequence notes.
+4. **Performance Strategy** — Begin with the overall journey: Arrival, Build, Momentum, Peak, Release, and Closing. Then inspect several individual track explanations and sequence notes. At Discovery Radar, compare **Mainstage analysis** with the optional **AI review**.
 5. **Make it yours** — Try moving a track, removing one, replacing one with a mock alternative, changing a phase's energy, and applying a direction such as “more familiar” or “less intense.”
 6. **Change the intent** — Return to the brief, edit it, and regenerate. The revision indicator confirms a new demonstration plan.
 7. **Export** — Review the playlist name, track count, availability, and destination. Choose **Export playlist** and read the final confirmation carefully.
@@ -35,11 +35,13 @@ For the recoverable error experience, use **Preview import error state** before 
 - Do adjustments feel collaborative and safely scoped?
 - Does the interface feel calm and music-focused without hiding important information?
 - Does the final export step feel like a confident handoff back to an existing workflow?
+- Is it immediately clear that Mainstage's rule-engine verdict is reproducible and GPT-5.6 is a second opinion that cannot take control?
 
 ## Known limitations
 
 - The sample library and Discovery Radar use verified Beatport music metadata; library ownership, history, recommendations, and availability remain demonstration states.
-- Plan generation is deterministic and does not call AI.
+- Plan generation and discovery ranking remain deterministic. GPT-5.6 only reviews their evidence when explicitly requested.
+- AI review is unavailable unless `OPENAI_API_KEY` is configured for the app session; the deterministic result remains fully usable.
 - Most brief edits do not yet alter the chosen tracks.
 - Phase energy and written directions are reflected in the experience but do not rescore the catalogue.
 - Album artwork is generated placeholder art.

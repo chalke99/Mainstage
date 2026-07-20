@@ -16,3 +16,11 @@ The engine uses metadata only. It does not claim to know how a release sounds, a
 Press **⌘⇧D** on macOS—or **Ctrl⇧D** on other platforms—to open the Developer Panel. It displays the parsed brief, library summary, discovery snapshot, reasoning steps, all recommendation scores and the explanation behind every rank.
 
 The future AI judgement layer must return the same behavioural outputs. Replacing the engine must not require a new user workflow or a redesign of Performance Strategy.
+
+## GPT-5.6 review boundary
+
+Mainstage now prepares a compact, versioned evidence packet from the deterministic result. At the DJ's request, GPT-5.6 reviews that packet for one purpose: challenge weak assumptions and provide a concise second opinion. It returns a strict comparison covering its verdict, agreements, disagreements, evidence used and assumptions challenged.
+
+The review is intentionally separate from Mainstage analysis. It cannot alter scores, rerank releases, change the strategy, or add music to the library. If the review service or credential is unavailable, the deterministic result remains fully usable.
+
+The current limitations are explicit: discovery BPM and key are absent, metadata is not an audio audition, transition suitability is inferred, and the discovery view is limited to a dated Beatport snapshot. The Developer Panel exposes the complete evidence packet and side-by-side verdict comparison.

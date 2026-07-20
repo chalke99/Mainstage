@@ -1,7 +1,9 @@
-import { Bookmark, ExternalLink, Radar, Scale, X } from "lucide-react";
+import { Bookmark, ExternalLink, Radar, Scale, Sparkles, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { ContentCard } from "@/components/layout/content-card";
+import { buildEvidencePacket } from "@/ai/evidence-packet";
+import { requestAiJudgementReview } from "@/ai/review-service";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { DiscoveryFreshness } from "@/domain/models/discovery";
@@ -20,6 +22,13 @@ export function DiscoveryRadar({ brief }: { brief: EventBrief }) {
   const [compared, setCompared] = useState<string[]>([]);
   const [gap, setGap] = useState("");
   const setJudgement = useDeveloperStore((state) => state.setJudgement);
+  const setEvidencePacket = useDeveloperStore((state) => state.setEvidencePacket);
+  const aiReview = useDeveloperStore((state) => state.aiReview);
+  const aiReviewStatus = useDeveloperStore((state) => state.aiReviewStatus);
+  const aiReviewError = useDeveloperStore((state) => state.aiReviewError);
+  const beginAiReview = useDeveloperStore((state) => state.beginAiReview);
+  const completeAiReview = useDeveloperStore((state) => state.completeAiReview);
+  const failAiReview = useDeveloperStore((state) => state.failAiReview);
 
   useEffect(() => {
     void discoverySource.fetchRecent({ limit: 50 }).then((result) => {
@@ -29,8 +38,20 @@ export function DiscoveryRadar({ brief }: { brief: EventBrief }) {
       setRetrievedAt(result.retrievedAt);
       setGap(judgement.gap);
       setJudgement(judgement);
+      setEvidencePacket(buildEvidencePacket(brief, judgement));
     });
-  }, [brief, setJudgement]);
+  }, [brief, setEvidencePacket, setJudgement]);
+
+  async function reviewWithAi() {
+    const evidence = useDeveloperStore.getState().evidencePacket;
+    if (!evidence) return;
+    beginAiReview();
+    try {
+      completeAiReview(await requestAiJudgementReview(evidence));
+    } catch (error) {
+      failAiReview(readableError(error));
+    }
+  }
 
   if (rankings.length === 0) return null;
 
@@ -45,7 +66,18 @@ export function DiscoveryRadar({ brief }: { brief: EventBrief }) {
         <div className="flex items-center gap-2 text-xs text-muted-foreground"><Badge>{freshnessLabel[freshness]}</Badge><span>Retrieved {formatDate(retrievedAt)}</span></div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-brand/20 bg-brand/5 p-5"><p className="text-xs font-medium uppercase tracking-[0.14em] text-brand">What this set is missing</p><p className="mt-2 max-w-4xl text-sm leading-6">{gap}</p></div>
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-brand/20 bg-brand/5 p-5">
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-brand">Mainstage analysis</p>
+          <h3 className="mt-2 font-medium">What this set is missing</h3>
+          <p className="mt-2 text-sm leading-6">{gap}</p>
+          <p className="mt-3 text-xs text-muted-foreground">Reproducible rule-engine verdict · always available</p>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-5">
+          <div className="flex items-center gap-2"><Sparkles className="size-4 text-brand" /><p className="text-xs font-medium uppercase tracking-[0.14em] text-brand">AI review</p></div>
+          {aiReview ? <><h3 className="mt-2 font-medium">A second opinion</h3><p className="mt-2 text-sm leading-6">{aiReview.verdict}</p><p className="mt-3 text-xs text-muted-foreground">GPT-5.6 reviewed the evidence. Your Mainstage ranking has not changed.</p></> : <><h3 className="mt-2 font-medium">Challenge the rules</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Ask GPT-5.6 to test the assumptions behind Mainstage’s verdict and give you a concise second opinion.</p><Button className="mt-4" size="sm" onClick={reviewWithAi} disabled={aiReviewStatus === "reviewing"}><Sparkles />{aiReviewStatus === "reviewing" ? "Reviewing judgement…" : "Ask GPT-5.6 to review"}</Button>{aiReviewError && <p className="mt-3 text-xs leading-5 text-muted-foreground">AI review unavailable: {aiReviewError} Mainstage analysis remains available.</p>}</>}
+        </div>
+      </div>
 
       <div className="mt-6 grid gap-4 xl:grid-cols-3">
         {rankings.map((ranking, index) => {
@@ -88,4 +120,9 @@ function toggle(values: string[], id: string) {
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(value));
+}
+
+function readableError(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.replace(/^Error:\s*/, "");
 }
