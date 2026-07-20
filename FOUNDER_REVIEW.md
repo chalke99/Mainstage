@@ -16,7 +16,7 @@ Allow 8–10 minutes for the complete journey.
 
 1. **Welcome** — Select Rekordbox and continue. Notice whether the product purpose and safety boundary are clear before you act.
 2. **Music Library** — Choose **Scan music library**. Review whether the summary communicates enough trust and readiness without turning into library administration.
-3. **Prepare Event** — Describe the gig in your own words, then choose **Shape my brief**. Review whether the structured brief feels musically literate and trustworthy before creating the performance strategy.
+3. **Prepare Event** — Describe the gig in your own words, then choose **Understand this performance**. Review whether the structured brief feels musically literate and trustworthy before creating the performance strategy.
 4. **Performance Strategy** — Begin with the overall journey: Arrival, Build, Momentum, Peak, Release, and Closing. Then inspect several individual track explanations and sequence notes.
 5. **Make it yours** — Try moving a track, removing one, replacing one with a mock alternative, changing a phase's energy, and applying a direction such as “more familiar” or “less intense.”
 6. **Change the intent** — Return to the brief, edit it, and regenerate. The revision indicator confirms a new demonstration plan.

@@ -21,6 +21,14 @@ Mainstage is not DJ software, a streaming application, a library administrator, 
 
 The location of music—Rekordbox, Serato, Traktor, Spotify, TIDAL, or Apple Music—is a source detail. The product value is interpreting what the DJ wants to achieve and helping prepare for it.
 
+### Standard of respect
+
+> **Design every interaction as if the user has spent ten years behind a pair of decks.**
+>
+> Mainstage should respect that experience, speak their language, and help them think more clearly, never talk down to them or oversimplify their craft.
+
+Mainstage is for DJs who care enough about their craft to prepare. Product language should assume musical literacy, use authentic DJ terminology without apology, and simplify software friction rather than simplifying DJing.
+
 ### Product promise
 
 ```text
@@ -628,4 +636,3 @@ The connector architecture is explained in one diagram or sentence after the pro
 - Export capability is checked at runtime and a validated playlist imports into a supported Rekordbox version in the chosen order.
 - A fake connector passes the same contract tests, demonstrating extensibility without adding a second unfinished integration.
 - The full judge journey completes reliably in under three minutes.
-

@@ -2,13 +2,13 @@
 
 An AI-powered preparation environment for DJs.
 
-## Sprint 1B
+## Sprint 2 — Mainstage Starts Thinking
 
 The project includes the Tauri v2 desktop shell, React application, typed routes, Zustand state, shadcn-style primitives, responsive layout, and dark/light design tokens.
 
-Sprint 1B adds a connected interactive demonstration: mock Rekordbox onboarding, a 60-track mock collection, editable event brief, deterministic six-phase performance plan, local adjustments, and simulated export confirmation.
+Sprint 2 establishes Mainstage's first intelligence-shaped interaction: the DJ describes a performance naturally, Mainstage deterministically interprets it into an editable brief, and that brief drives a six-phase Performance Strategy.
 
-It intentionally contains no AI, database, real music connector, Rekordbox parsing, filesystem access, or real export functionality.
+It intentionally contains no AI service, database, real music connector, Rekordbox parsing, filesystem access, or real export functionality.
 
 ## Launch the founder review
 

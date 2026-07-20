@@ -17,6 +17,12 @@ The governing product idea is:
 
 > **Mainstage is an experienced resident DJ standing beside the user during preparation. It understands what the DJ is trying to achieve, offers considered possibilities, explains its reasoning, and leaves every meaningful decision with the DJ.**
 
+The governing standard of respect is:
+
+> **Design every interaction as if the user has spent ten years behind a pair of decks.**
+>
+> Mainstage should respect that experience, speak their language, and help them think more clearly, never talk down to them or oversimplify their craft.
+
 Normative language is intentional:
 
 - **Must** indicates behaviour required for Mainstage to remain true to the product.

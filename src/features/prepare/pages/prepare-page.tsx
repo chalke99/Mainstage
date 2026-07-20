@@ -64,7 +64,7 @@ export function PreparePage() {
   return (
     <div className="space-y-10">
       <WorkflowProgress current="brief" />
-      <PageHeader eyebrow="Prepare event" title="What are you playing, and what do you want the room to become?" description="Describe the gig as you would to another DJ. Mainstage will shape it into a brief you can refine." />
+      <PageHeader eyebrow="Prepare event" title="Tell Mainstage about the performance." description="Describe the gig as you would to another DJ. Mainstage will shape it into a brief you can refine." />
 
       <div className="mx-auto max-w-4xl space-y-6">
         <form onSubmit={understandEvent}>
@@ -84,7 +84,7 @@ export function PreparePage() {
               autoFocus
             />
             <div className="mt-6 flex justify-end">
-              <Button type="submit" disabled={!description.trim()}><Sparkles /> Shape my brief</Button>
+              <Button type="submit" disabled={!description.trim()}><Sparkles /> Understand this performance</Button>
             </div>
           </ContentCard>
         </form>
